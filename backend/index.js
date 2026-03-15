@@ -52,8 +52,8 @@ app.use("/api/academic", academicRoutes);
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB connected");
-        // Only start a local server when running outside Vercel (local dev)
-        if (process.env.PORT) {
+        // Only start a local server when NOT on Vercel
+        if (!process.env.VERCEL && process.env.PORT) {
             app.listen(process.env.PORT, () =>
                 console.log(`Server running on port ${process.env.PORT}`)
             );
